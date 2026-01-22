@@ -1,0 +1,15 @@
+# dependências
+node_modules/
+
+# builds
+dist/
+build/
+
+# ambiente
+.env
+
+# logs
+*.log
+
+# sistema
+.DS_Store

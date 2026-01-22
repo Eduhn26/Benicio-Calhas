@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-yellow-400 text-slate-900 antialiased;
+  }
+}
+
+/* “Cara de orçamento” — leve textura no fundo */
+@layer utilities {
+  .bg-paper {
+    background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+}

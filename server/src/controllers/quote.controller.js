@@ -1,10 +1,10 @@
-const quoteService = require("../domain/services/quote.service");
+import { calculate } from "../domain/services/quote.service.js";
 
-exports.create = (req, res) => {
+export const create = (req, res) => {
   try {
-    const { serviceType, meters, flags, laborOverride } = req.body || {};
+    const { serviceType, meters, flags, laborOverride } = req.body ?? {};
 
-    const result = quoteService.calculate({
+    const result = calculate({
       serviceType,
       meters,
       flags: flags || {},
@@ -13,6 +13,6 @@ exports.create = (req, res) => {
 
     res.json(result);
   } catch (e) {
-    res.status(400).json({ error: e.message || "Erro ao calcular orçamento." });
+    res.status(400).json({ error: e?.message || "Erro ao calcular orçamento." });
   }
 };

@@ -1,10 +1,6 @@
-const services = require("../domain/services/services.config");
+import services from "../domain/services/services.config.js";
 
-exports.list = (req, res) => {
-  const list = Object.entries(services).map(([type, s]) => ({
-    type,
-    ...s, // ✅ manda completo (materialsRules, preços, percentuais, etc.)
-  }));
-
+export const list = (req, res) => {
+  const list = Object.entries(services).map(([type, s]) => ({ type, ...s }));
   res.json(list);
 };

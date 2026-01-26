@@ -1,4 +1,4 @@
-module.exports = {
+export default {
   // 1) Calha residencial (beiral) — volume
   CALHA_BEIRAL: {
     name: 'Calha Residencial (Beiral)',

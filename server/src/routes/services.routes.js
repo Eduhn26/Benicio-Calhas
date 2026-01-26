@@ -1,6 +1,7 @@
-const router = require("express").Router();
-const controller = require("../controllers/services.controller");
+import { Router } from "express";
+import { list } from "../controllers/services.controller.js";
 
-router.get("/", controller.list);
+const router = Router();
+router.get("/", list);
 
-module.exports = router;
+export default router;

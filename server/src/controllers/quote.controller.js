@@ -1,10 +1,18 @@
-import { calculateQuote } from "../services/quote.service.js";
+import { calculate } from "../domain/services/quote.service.js";
 
-export function calculate(req, res, next) {
+export const create = (req, res) => {
   try {
-    const result = calculateQuote(req.body);
-    return res.status(200).json(result);
-  } catch (err) {
-    return next(err);
+    const { serviceType, meters, flags, laborOverride } = req.body ?? {};
+
+    const result = calculate({
+      serviceType,
+      meters,
+      flags: flags || {},
+      laborOverride,
+    });
+
+    res.json(result);
+  } catch (e) {
+    res.status(400).json({ error: e?.message || "Erro ao calcular orçamento." });
   }
-}
+};
